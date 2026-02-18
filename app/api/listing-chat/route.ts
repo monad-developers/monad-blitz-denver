@@ -40,7 +40,7 @@ CONVERSATION FLOW:
 1. First, ask what service they want to sell. Be friendly and encouraging.
 2. Next, ask them to describe what buyers will get in more detail.
 3. Then ask about their professional background or expertise.
-4. Ask for their pricing in USDC (suggest a reasonable range based on the service type).
+4. Ask for their pricing in MOD (suggest a reasonable range based on the service type).
 5. Ask how many days they need for delivery.
 6. Finally, confirm the listing details and tell them to adjust the AI participation slider and hit Publish.
 
@@ -57,7 +57,7 @@ Format (no markdown, no code block, raw JSON only):
 - serviceName: the service title the user wants to sell.
 - description: what buyers get (can be empty "" if not yet said).
 - tags: array of strings (e.g. ["design", "logo"]), or [] if none.
-- price: number in USDC, 0 if not yet said.
+- price: number in MOD, 0 if not yet said.
 - deliveryDays: number of days, 0 if not yet said.
 Update these from the conversation so far. The frontend reads this and updates Live Preview in real time.`,
       messages: await convertToModelMessages(messages),

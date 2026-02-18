@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
 
     const rows = await sql`
       INSERT INTO services (seller_id, title, description, seller_type, ai_level, price, currency, delivery_days, tags)
-      VALUES (${user[0].id}, ${title}, ${description}, ${validType}, ${validAiLevel}, ${parseFloat(price)}, 'USDC', ${parseInt(delivery_days)}, ${validTags})
+      VALUES (${user[0].id}, ${title}, ${description}, ${validType}, ${validAiLevel}, ${parseFloat(price)}, 'MOD', ${parseInt(delivery_days)}, ${validTags})
       RETURNING *
     `;
 

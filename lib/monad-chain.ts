@@ -5,7 +5,7 @@ import {
   MONAD_TESTNET_RPC_URL,
 } from "./monad";
 
-/** Monad 主网链定义，用于 viem wallet 与 RPC */
+/** Monad mainnet chain definition for viem wallet and RPC */
 export const monad = defineChain({
   id: MONAD_MAINNET_CHAIN_ID,
   name: "Monad",
@@ -25,7 +25,7 @@ export const monad = defineChain({
   },
 });
 
-/** Monad 测试网链定义 */
+/** Monad testnet chain definition */
 export const monadTestnet = defineChain({
   id: 10143,
   name: "Monad Testnet",

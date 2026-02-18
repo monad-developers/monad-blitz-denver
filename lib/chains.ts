@@ -1,6 +1,6 @@
 /**
- * 支持的链：Monad 主网、Monad 测试网、以太坊主网
- * 用于网络切换与钱包 add/switch chain
+ * Supported chains: Monad Mainnet, Monad Testnet, Ethereum Mainnet
+ * Used for network switch and wallet add/switch chain
  */
 
 export type ChainKey = "monad" | "monad-testnet" | "ethereum";
@@ -64,7 +64,7 @@ export function getChainKeyByChainId(chainId: number): ChainKey | undefined {
   return c?.key;
 }
 
-/** 用于 wallet_addEthereumChain 的 params 结构 */
+/** Params for wallet_addEthereumChain */
 export function getAddChainParams(key: ChainKey): { chainId: string; chainName: string; nativeCurrency: { name: string; symbol: string; decimals: number }; rpcUrls: string[]; blockExplorerUrls: string[] } {
   const c = SUPPORTED_CHAINS[key];
   return {

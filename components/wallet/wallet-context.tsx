@@ -30,9 +30,9 @@ export interface WalletState {
 interface WalletContextValue extends WalletState {
   connect: (type: WalletType) => Promise<void>;
   disconnect: () => void;
-  /** 打开 Dynamic 钱包连接弹窗 */
+  /** Open Dynamic wallet connect modal */
   openConnectModal: () => void;
-  /** 切换到指定链（Monad 主网 / Monad 测试网 / 以太坊主网） */
+  /** Switch to the given chain (Monad mainnet / testnet / Ethereum) */
   switchNetwork: (chainKey: ChainKey) => Promise<void>;
 }
 
@@ -74,7 +74,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const providerRef = useRef<{ request: (args: { method: string; params?: unknown[] }) => Promise<unknown> } | null>(null);
 
-  /* 从 Dynamic primaryWallet 同步到本地 state 并同步到后端 */
+  /* Sync from Dynamic primaryWallet to local state and backend */
   useEffect(() => {
     if (!sdkHasLoaded) return;
     if (!primaryWallet?.address) {
@@ -112,7 +112,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     };
     setState(next);
 
-    /* 同步到后端用户表 */
+    /* Sync to backend user table */
     fetch("/api/auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -124,7 +124,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }).catch(() => {});
   }, [sdkHasLoaded, primaryWallet?.address, primaryWallet?.connector?.name]);
 
-  /* 轮询 / 监听当前链：仅在已连接且存在 provider 时 */
+  /* Poll / listen for current chain; only when connected and provider exists */
   useEffect(() => {
     if (!state.isConnected || typeof window === "undefined") return;
     const provider = (window as unknown as { ethereum?: { request: (a: { method: string; params?: unknown[] }) => Promise<unknown>; on?: (e: string, cb: (hex: string) => void) => void } }).ethereum;
@@ -184,7 +184,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     await switchToChain(provider as Parameters<typeof switchToChain>[0], chainKey);
   }, []);
 
-  /* 兼容旧用法：connect(type) 改为打开 Dynamic 弹窗 */
+  /* Legacy: connect(type) now opens Dynamic modal */
   const connect = useCallback(
     async (_type: WalletType) => {
       setShowAuthFlow(true);

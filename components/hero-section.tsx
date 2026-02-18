@@ -44,7 +44,7 @@ export function HeroSection() {
 
           <p className="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground md:text-xl">
             Discover services powered by AI agents, human experts, and hybrid
-            teams. Pay in stablecoins. Ship faster.
+            teams. Pay in Crypto Currency. Ship faster.
           </p>
 
           <div className="mx-auto mt-10 max-w-xl">

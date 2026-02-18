@@ -20,28 +20,28 @@ const ERC20_ABI = parseAbi([
 export type EIP1193Provider = { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> };
 
 export interface SendPaymentParams {
-  /** EIP-1193 provider，通常为 window.ethereum 或 Dynamic 连接器提供 */
+  /** EIP-1193 provider (e.g. window.ethereum or Dynamic connector) */
   provider: EIP1193Provider;
-  /** 付款方地址 */
+  /** Payer address */
   fromAddress: Address;
-  /** 收款方地址（卖家或托管地址） */
+  /** Recipient address (seller or escrow) */
   toAddress: Address;
-  /** 金额（人类可读，如 100） */
+  /** Amount in human-readable form (e.g. 100) */
   amount: number;
-  /** 支付币种 */
+  /** Payment currency */
   currency: PaymentCurrency;
-  /** 支付网络：Monad 主网 或 Monad 测试网 */
+  /** Payment network: Monad mainnet or testnet */
   paymentNetwork?: PaymentNetwork;
 }
 
-/** 请求钱包切换到指定 Monad 网络（支付前调用） */
+/** Request wallet to switch to the given Monad network (call before payment) */
 export async function ensureMonadChain(provider: EIP1193Provider, paymentNetwork: PaymentNetwork = "monad"): Promise<void> {
   await switchToChain(provider as EIP1193Provider, paymentNetwork);
 }
 
 /**
- * 在 Monad 主网或测试网上发送支付：原生 MOD 或 ERC20 稳定币
- * @returns 交易哈希
+ * Send payment on Monad mainnet or testnet: native MOD (mainnet) or MON (testnet) only
+ * @returns transaction hash
  */
 export async function sendPayment(params: SendPaymentParams): Promise<Hash> {
   const { provider, fromAddress, toAddress, amount, currency, paymentNetwork = "monad" } = params;

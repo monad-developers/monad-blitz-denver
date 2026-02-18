@@ -32,7 +32,7 @@ export class WalletErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen flex items-center justify-center bg-background p-4">
           <div className="text-center text-sm text-muted-foreground">
-            <p>钱包加载异常，请刷新页面重试。</p>
+            <p>Wallet failed to load. Please refresh the page and try again.</p>
             <p className="mt-2 font-mono text-xs">{this.state.error?.message}</p>
           </div>
         </div>

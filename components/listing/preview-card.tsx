@@ -38,7 +38,7 @@ export function PreviewCard({ preview, onAILevelChange }: PreviewCardProps) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Live Preview</h2>
-          <p className="mt-0.5 text-[10px] text-muted-foreground">随左侧对话实时同步</p>
+          <p className="mt-0.5 text-[10px] text-muted-foreground">Updates in real time with the conversation</p>
         </div>
         <div className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
       </div>
@@ -121,7 +121,7 @@ export function PreviewCard({ preview, onAILevelChange }: PreviewCardProps) {
                 <span className="text-2xl font-bold tracking-tight text-foreground">
                   {preview.price || "---"}
                 </span>
-                <span className="ml-0.5 text-xs font-medium text-muted-foreground">USDC</span>
+                <span className="ml-0.5 text-xs font-medium text-muted-foreground">MOD</span>
               </div>
             </div>
             <div className="flex items-center gap-4">

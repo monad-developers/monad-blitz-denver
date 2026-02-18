@@ -177,7 +177,7 @@ export default function ListPage() {
         </div>
       )}
 
-      {/* Main area：左侧 Darwin 对话，右侧 Live Preview 随对话同步 */}
+      {/* Main area: Darwin chat on the left, Live Preview on the right synced with conversation */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col lg:min-h-0 lg:flex-row">
         <div className="flex min-h-[320px] flex-1 flex-col border-border/40 lg:min-h-0 lg:border-r">
           <ChatPanel onPreviewUpdate={handlePreviewUpdate} />

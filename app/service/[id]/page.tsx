@@ -61,14 +61,12 @@ export default function ServiceDetailPage() {
     [paymentNetwork]
   );
   const modPriceUsd = Number(process.env.NEXT_PUBLIC_MOD_USD_PRICE) || 1;
-  const defaultCurrency: PaymentCurrency =
-    availableCurrencies.includes("USDC") ? "USDC" : (availableCurrencies[0] ?? "MOD");
+  const defaultCurrency: PaymentCurrency = availableCurrencies[0] ?? "MOD";
   const [paymentCurrency, setPaymentCurrency] = useState<PaymentCurrency>(defaultCurrency);
 
   useEffect(() => {
     if (service && availableCurrencies.length) {
-      const preferred = availableCurrencies.includes("USDC") ? "USDC" : availableCurrencies[0];
-      setPaymentCurrency(preferred);
+      setPaymentCurrency(availableCurrencies[0]);
     }
   }, [service?.id, availableCurrencies]);
 
@@ -79,7 +77,7 @@ export default function ServiceDetailPage() {
     if (!isConnected || !address || !service) return;
     const recipient = service.seller_wallet?.trim();
     if (!recipient || !recipient.startsWith("0x")) {
-      setPaymentError("卖家收款地址无效");
+      setPaymentError("Invalid seller receive address");
       return;
     }
     setPaymentError(null);
@@ -88,12 +86,12 @@ export default function ServiceDetailPage() {
       const provider =
         typeof window !== "undefined" && (window as unknown as { ethereum?: { request: (a: unknown) => Promise<unknown> } }).ethereum;
       if (!provider?.request) {
-        setPaymentError("请使用支持 Web3 的钱包（如 MetaMask）完成支付");
+        setPaymentError("Please use a Web3 wallet (e.g. MetaMask) to complete payment");
         return;
       }
       const amount = displayAmount;
       if (!Number.isFinite(amount) || amount <= 0) {
-        setPaymentError("订单金额无效");
+        setPaymentError("Invalid order amount");
         return;
       }
       const txHash = await sendPayment({
@@ -117,12 +115,12 @@ export default function ServiceDetailPage() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        setPaymentError(err?.error ?? "订单提交失败，请稍后重试");
+        setPaymentError(err?.error ?? "Order submission failed, please try again later");
         return;
       }
       setOrderSuccess(true);
     } catch (e) {
-      const message = e instanceof Error ? e.message : "支付或下单失败，请重试";
+      const message = e instanceof Error ? e.message : "Payment or order failed, please retry";
       setPaymentError(message);
     } finally {
       setOrdering(false);
@@ -282,16 +280,11 @@ export default function ServiceDetailPage() {
                         {displayAmount.toLocaleString(undefined, { maximumFractionDigits: 6 })}
                       </span>
                       <span className="ml-1.5 text-sm text-muted-foreground">{paymentCurrency}</span>
-                      {paymentCurrency !== "USDC" && (
-                        <span className="ml-2 text-sm text-muted-foreground">
-                          （≈ {priceInUsdc.toLocaleString(undefined, { maximumFractionDigits: 2 })} USDC）
-                        </span>
-                      )}
                     </div>
 
                     <div className="mb-4">
                       <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
-                        支付网络
+                        Payment network
                       </label>
                       <select
                         value={paymentNetwork}
@@ -308,21 +301,24 @@ export default function ServiceDetailPage() {
 
                     <div className="mb-4">
                       <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
-                        支付方式
+                        Payment method
                       </label>
                       <select
                         value={paymentCurrency}
                         onChange={(e) => setPaymentCurrency(e.target.value as PaymentCurrency)}
                         className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                       >
-                        {availableCurrencies.map((c) => (
-                          <option key={c} value={c}>
-                            {getPaymentTokens(paymentNetwork)[c].name} ({c})
-                          </option>
-                        ))}
+                        {availableCurrencies.map((c) => {
+                          const token = getPaymentTokens(paymentNetwork)[c];
+                          return token ? (
+                            <option key={c} value={c}>
+                              {token.name} ({c})
+                            </option>
+                          ) : null;
+                        })}
                       </select>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        支持 MOD 原生币与链上稳定币，支付将发至卖家地址
+                        Pay in native MOD (mainnet) or MON (testnet); payment is sent to the seller address
                       </p>
                     </div>
 
@@ -349,7 +345,7 @@ export default function ServiceDetailPage() {
 
                     <div className="mb-4">
                       <label htmlFor="buyer-note" className="mb-1.5 block text-xs font-medium text-muted-foreground">
-                        给卖家的备注（选填）
+                        Note for seller (optional)
                       </label>
                       <textarea
                         id="buyer-note"
@@ -373,7 +369,7 @@ export default function ServiceDetailPage() {
                         ) : (
                           <Wallet className="h-4 w-4" />
                         )}
-                        {ordering ? "处理中…" : `使用 ${paymentCurrency} 支付 ${displayAmount.toLocaleString(undefined, { maximumFractionDigits: 6 })} ${paymentCurrency}`}
+                        {ordering ? "Processing…" : `Pay ${displayAmount.toLocaleString(undefined, { maximumFractionDigits: 6 })} ${paymentCurrency} with ${paymentCurrency}`}
                       </button>
                     ) : (
                       <button

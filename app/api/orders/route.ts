@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-const ALLOWED_PAYMENT_CURRENCIES = ["MOD", "USDC", "USDT"];
+const ALLOWED_PAYMENT_CURRENCIES = ["MOD", "MON"];
 
 // POST /api/orders — create an order (purchase a service)
 export async function POST(req: NextRequest) {

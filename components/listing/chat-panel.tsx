@@ -16,7 +16,7 @@ function extractListingData(text: string): Partial<ListingPreview> | null {
   if (!match) return null;
   try {
     let raw = match[1].trim();
-    // 兼容 AI 可能返回的 ```json ... ``` 包裹
+    // Handle AI response wrapped in ```json ... ```
     const codeBlock = raw.match(/^```(?:json)?\s*([\s\S]*?)```$/);
     if (codeBlock) raw = codeBlock[1].trim();
     const data = JSON.parse(raw) as Record<string, unknown>;
@@ -72,7 +72,7 @@ export function ChatPanel({ onPreviewUpdate }: ChatPanelProps) {
 
   const isLoading = status === "streaming" || status === "submitted";
 
-  // 从 AI 回复中提取 listing 数据，同步到 Live Preview。流式时只有完整解析到 <listing_data> 才标记已处理，避免漏掉后续更新。
+  // Extract listing data from AI reply and sync to Live Preview. When streaming, only mark as processed after full <listing_data> parse to avoid missing updates.
   const extractFromMessages = useCallback(() => {
     for (const msg of messages) {
       if (msg.role !== "assistant") continue;
@@ -84,7 +84,7 @@ export function ChatPanel({ onPreviewUpdate }: ChatPanelProps) {
         onPreviewUpdate(patch);
         processedRef.current.add(msg.id);
       }
-      // 未解析到有效数据时不标记，以便流式更新后再次尝试
+      // Do not mark when no valid data so we can retry after more streamed content
     }
   }, [messages, onPreviewUpdate]);
 
@@ -110,15 +110,15 @@ export function ChatPanel({ onPreviewUpdate }: ChatPanelProps) {
         <div className="flex items-center justify-between gap-3 border-b border-amber-200 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-800">
           <span>
             {error.message?.includes("OPENAI_API_KEY") || error.message?.includes("503")
-              ? "AI 助手需要配置 OPENAI_API_KEY，请在项目根目录 .env.local 中设置后重启。"
-              : error.message || "AI 请求失败，请稍后重试。"}
+              ? "Set OPENAI_API_KEY in .env.local at project root and restart."
+              : error.message || "AI request failed, please try again later."}
           </span>
           <button
             type="button"
             onClick={() => clearError?.()}
             className="shrink-0 rounded px-2 py-1 text-amber-700 hover:bg-amber-500/20"
           >
-            关闭
+            Close
           </button>
         </div>
       )}

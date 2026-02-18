@@ -143,7 +143,7 @@ export default function DashboardPage() {
             {[
               { label: "Active Services", value: userStats?.active_services ?? 0, icon: Layers },
               { label: "Completed Orders", value: userStats?.completed_orders ?? 0, icon: CheckCircle2 },
-              { label: "Total Earned", value: `${(userStats?.total_earned ?? 0).toLocaleString()} USDC`, icon: DollarSign },
+              { label: "Total Earned", value: `${(userStats?.total_earned ?? 0).toLocaleString()} MOD`, icon: DollarSign },
               { label: "Purchases", value: purchases.length, icon: ShoppingBag },
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border border-border bg-card p-4">

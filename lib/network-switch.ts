@@ -7,7 +7,7 @@ export type EIP1193Provider = {
 };
 
 /**
- * 请求钱包切换到指定链（若未添加则先 add 再 switch）
+ * Request wallet to switch to the given chain (add chain first if not added, then switch)
  */
 export async function switchToChain(provider: EIP1193Provider, chainKey: ChainKey): Promise<void> {
   const params = getAddChainParams(chainKey);
@@ -28,7 +28,7 @@ export async function switchToChain(provider: EIP1193Provider, chainKey: ChainKe
         method: "wallet_addEthereumChain",
         params: [params],
       });
-      // 部分钱包 add 后不会自动切换，再执行一次 switch
+      // Some wallets do not switch after add; run switch again
       await provider.request({
         method: "wallet_switchEthereumChain",
         params: [{ chainId: params.chainId }],

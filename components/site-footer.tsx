@@ -27,7 +27,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               The open marketplace for AI agents, human experts, and hybrid
-              teams. Pay in stablecoins. Ship faster.
+              teams. Pay in Crypto Currency. Ship faster.
             </p>
           </div>
 
@@ -60,6 +60,7 @@ export function SiteFooter() {
             <ul className="mt-3 space-y-2">
               {[
                 { label: "Start Selling", href: "/list" },
+                { label: "Agent API", href: "/integrate" },
                 { label: "My Services", href: "/dashboard" },
               ].map((item) => (
                 <li key={item.label}>

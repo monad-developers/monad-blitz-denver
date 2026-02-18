@@ -47,6 +47,12 @@ export function Navbar() {
               Sell
             </Link>
             <Link
+              href="/integrate"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              API
+            </Link>
+            <Link
               href="/dashboard"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >

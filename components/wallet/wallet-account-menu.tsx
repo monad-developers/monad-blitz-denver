@@ -91,10 +91,10 @@ export function WalletAccountMenu() {
               </div>
             </div>
 
-            {/* 网络切换 */}
+            {/* Network switch */}
             <div className="mt-3">
               <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                网络
+                Network
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {CHAIN_KEYS.map((key) => {
@@ -164,7 +164,7 @@ export function WalletAccountMenu() {
                 className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <ExternalLink className="h-4 w-4" />
-                在区块浏览器中查看
+                View on block explorer
               </a>
             )}
 
